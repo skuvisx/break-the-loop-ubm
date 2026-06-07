@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Break the Loop - Portal Kesadaran Adiksi Game | UAS Cyberpsychology UBM</title>
+    
+    <!-- FRAMEWORK & ICON PACK -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- GRAPH ENGINE: Chart.js untuk Visualisasi Hasil Skrining Psikologis -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // Konfigurasi Kustom Tema UI Neomorphic Cyberpunk untuk Kampanye Digital Wellness
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#080C14',
+                        darkCard: '#111827',
+                        darkBorder: '#1F2937',
+                        brandPurple: '#4F46E5',
+                        brandPink: '#EC4899',
+                        brandTeal: '#0D9488',
+                        brandAmber: '#F59E0B'
+                    },
+                    boxShadow: {
+                        'neon-purple': '0 0 20px rgba(79, 70, 229, 0.15)',
+                        'neon-teal': '0 0 20px rgba(13, 148, 136, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in { animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body class="bg-darkBg text-slate-300 font-sans min-h-screen flex flex-col justify-between selection:bg-brandPurple selection:text-white">
+
+    <!-- TOP HEADER: BANNER PROYEK UAS UNIVERSITAS BUNDA MULIA -->
+    <div class="bg-gradient-to-r from-brandPurple via-purple-700 to-brandPink text-white text-xs font-bold text-center py-2.5 px-4 tracking-wider shadow-md">
+        <i class="fa-solid fa-graduation-cap mr-2 animate-bounce"></i> PROYEK KAMPANYE DIGITAL UAS: MEMAHAMI DAN MENANGGULANGI TANTANGAN PSIKOLOGIS DI ERA SIBER - UNIVERSITAS BUNDA MULIA
+    </div>
+
+    <!-- STICKY TRANSPARENT NAVIGATION BAR -->
+    <nav class="bg-darkBg/80 backdrop-blur-xl sticky top-0 z-50 border-b border-darkBorder shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-gradient-to-tr from-brandPurple to-brandPink p-2.5 rounded-xl shadow-neon-purple">
+                    <i class="fa-solid fa-circle-nodes text-xl text-white"></i>
+                </div>
+                <div>
+                    <span class="font-black text-xl tracking-wider text-white block">BREAK THE LOOP</span>
+                    <span class="text-[10px] text-brandTeal tracking-widest uppercase font-bold block -mt-1">Adiksi Game Awareness</span>
+                </div>
+            </div>
+            
+            <!-- Desktop Navigation Menu -->
+            <div class="hidden lg:flex space-x-6 text-xs font-bold uppercase tracking-wider">
+                <a href="#edukasi" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-book-open text-brandPurple"></i> Edukasi</a>
+                <a href="#selfcheck" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-heart-pulse text-brandPink"></i> Self-Check</a>
+                <a href="#habits" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-brandTeal"></i> Habits Tracker</a>
+                <a href="#blog" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-newspaper text-brandAmber"></i> Wellness Blog</a>
+                <a href="#media" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-icons"></i> Media Kampanye</a>
+                <a href="#kelompok" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-users"></i> Kelompok</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO HEADER SECTION -->
+    <header class="relative bg-gradient-to-b from-slate-950 via-darkBg to-darkBg py-24 px-4 border-b border-darkBorder overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-[500px] h-[500px] bg-brandPurple/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute -bottom-40 -left-40 w-[500px] h-[500px] bg-brandTeal/5 rounded-full blur-[120px] pointer-events-none"></div>
+        
+        <div class="max-w-5xl mx-auto text-center relative z-10 space-y-8">
+            <span class="inline-flex items-center gap-2 bg-darkCard border border-darkBorder px-4 py-2 rounded-full text-xs font-bold text-slate-400 tracking-wide">
+                <span class="w-2 h-2 rounded-full bg-brandPink animate-ping"></span> Topik: Permainan Daring & Adiksi
+            </span>
+            <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight">
+                Putus Siklus Ketergantungan Digital, <br>
+                <span class="bg-gradient-to-r from-brandAmber via-brandPink to-brandPurple bg-clip-text text-transparent">Raih Kendali Well-Being Anda!</span>
+            </h1>
+            <p class="text-slate-400 text-sm sm:text-lg max-w-3xl mx-auto leading-relaxed font-medium">
+                Selamat datang di platform interaktif kampanye siber-psikologis "Break the Loop". Dirancang khusus untuk membantu mengidentifikasi, mengedukasi, dan menanggulangi kecanduan game online demi masa depan digital yang sehat.
+            </p>
+            <div class="pt-4 flex flex-wrap justify-center gap-4">
+                <a href="#selfcheck" class="bg-brandPurple hover:bg-indigo-700 text-white font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-brandPurple/30 transition-all transform hover:-translate-y-0.5 flex items-center gap-2 text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-stethoscope"></i> Cek Status Adiksi Anda
+                </a>
+                <a href="#edukasi" class="bg-darkCard hover:bg-slate-800 text-slate-300 font-bold px-8 py-4 rounded-xl border border-darkBorder transition-all flex items-center gap-2 text-sm uppercase tracking-wider">
+                    Pelajari Teori Psikologi
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- CORE PLATFORM INTERFACES -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-32 w-full flex-grow">
+
+        <!-- FITUR 1: COMPREHENSIVE EDUCATION CORE -->
+        <section id="edukasi" class="bg-darkCard rounded-3xl border border-darkBorder p-8 md:p-12 shadow-2xl relative">
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-darkBorder pb-6 mb-8 gap-4">
+                <div>
+                    <h2 class="text-3xl font-black text-white tracking-wide">What is Gaming Addiction?</h2>
+                    <p class="text-xs text-brandTeal uppercase font-bold tracking-widest mt-1">Bedah Teoretis & Gejala Siber-Psikologis</p>
+                </div>
+                <!-- Mini Tab Kontrol -->
+                <div class="flex bg-darkBg p-1.5 rounded-xl border border-darkBorder text-xs font-bold">
+                    <button onclick="switchEduTab('definisi')" id="btn-tab-definisi" class="px-4 py-2 rounded-lg text-white bg-brandPurple transition-all">Definisi & Teori</button>
+                    <button onclick="switchEduTab('fase')" id="btn-tab-fase" class="px-4 py-2 rounded-lg text-slate-400 hover:text-white transition-all">Fase Adiksi</button>
+                </div>
+            </div>
+
+            <!-- ISI TAB DEFINISI -->
+            <div id="edu-definisi" class="tab-content active fade-in grid md:grid-cols-3 gap-8">
+                <div class="md:col-span-2 space-y-4 text-sm md:text-base text-slate-400 leading-relaxed">
+                    <p>
+                        Dalam sains <span class="text-brandPurple font-semibold">Cyberpsychology</span>, adiksi game (*gaming addiction*) dipandang bukan sekadar kebiasaan buruk, melainkan suatu pola perilaku bermain yang parah dan persisten, ditandai dengan terganggunya kontrol diri yang signifikan atas aktivitas rekreasi siber tersebut.
+                    </p>
+                    <p>
+                        Dua pondasi teoretis utama yang melandasi fenomena siber-psikologis ini meliputi:
+                    </p>
+                    <ul class="space-y-3 pl-2 mt-2">
+                        <li class="flex items-start gap-3">
+                            <div class="w-5 h-5 rounded-full bg-brandPurple/20 text-brandPurple flex items-center justify-center font-bold text-xs mt-1 shrink-0">1</div>
+                            <span><strong>Online Flow State Theory:</strong> Kondisi psikologis di mana arsitektur game menjebak perhatian pengguna secara penuh, sehingga memicu hilangnya kontrol kesadaran terhadap durasi waktu nyata dan realitas fisik sekitar.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-5 h-5 rounded-full bg-brandPurple/20 text-brandPurple flex items-center justify-center font-bold text-xs mt-1 shrink-0">2</div>
+                            <span><strong>Self-Regulation Theory:</strong> Menjelaskan kegagalan fungsi kognitif internal (*ego depletion*) dalam memonitor, menghentikan, dan membatasi dorongan impulsif bermain game secara sadar.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-darkBg p-6 rounded-2xl border border-darkBorder space-y-4">
+                    <h3 class="text-xs font-extrabold text-white tracking-widest uppercase flex items-center gap-2 text-brandPink">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Tanda Indikator Klinis:
+                    </h3>
+                    <div class="space-y-3 text-xs md:text-sm">
+                        <div class="p-3 bg-darkCard rounded-xl border border-darkBorder">
+                            <span class="font-bold text-white block">Preokupasi</span>
+                            <span class="text-slate-500 text-xs">Pikiran selalu terfokus pada taktik/jadwal game meski sedang kuliah.</span>
+                        </div>
+                        <div class="p-3 bg-darkCard rounded-xl border border-darkBorder">
+                            <span class="font-bold text-white block">Withdrawal Symptoms</span>
+                            <span class="text-slate-500 text-xs">Mudah cemas, gusar, dan depresi ringan saat gawai kehabisan daya.</span>
+                        </div>
+                        <div class="p-3 bg-darkCard rounded-xl border border-darkBorder">
+                            <span class="font-bold text-white block">Maladaptive Escapism</span>
+                            <span class="text-slate-500 text-xs">Menjadikan dunia siber sebagai tameng penolak realita stres akademik.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ISI TAB FASE -->
+            <div id="edu-fase" class="tab-content fade-in space-y-6">
+                <p class="text-sm text-slate-400">Kecanduan tidak terjadi dalam semalam. Berikut merupakan dekonstruksi sirkuit perubahan perilaku psikologis pemain game siber:</p>
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <div class="p-5 bg-darkBg border border-darkBorder rounded-xl">
+                        <span class="text-xs font-bold text-brandTeal block mb-1">Fase 1</span>
+                        <h4 class="font-bold text-white text-sm mb-2">Eksplorasi Santai</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Game murni digunakan sebagai instrumen rekreasi pelepas penat setelah perkuliahan di kampus selesai dilakukan.</p>
+                    </div>
+                    <div class="p-5 bg-darkBg border border-darkBorder rounded-xl">
+                        <span class="text-xs font-bold text-brandAmber block mb-1">Fase 2</span>
+                        <h4 class="font-bold text-white text-sm mb-2">Habituasi & Toleransi</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Pemain mulai membutuhkan durasi jam main yang jauh lebih panjang untuk memperoleh kepuasan psikologis yang setara.</p>
+                    </div>
+                    <div class="p-5 bg-darkBg border border-darkBorder rounded-xl">
+                        <span class="text-xs font-bold text-brandPink block mb-1">Fase 3</span>
+                        <h4 class="font-bold text-white text-sm mb-2">Ketergantungan Kompulsif</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Hilangnya kontrol kontrol regulasi diri secara mutlak. Mengabaikan pola tidur, kesehatan fisik, dan absensi perkuliahan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FITUR 2: ADVANCED CLINICAL SELF-CHECK (DSM-5 STANDARD) -->
+        <section id="selfcheck" class="bg-gradient-to-b from-darkCard to-darkBg rounded-3xl border border-darkBorder p-8 md:p-12 shadow-2xl">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="bg-brandPink/10 text-brandPink border border-brandPink/20 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">Interactive Screening Tool</span>
+                <h2 class="text-3xl font-black text-white">Self-Check Status Keterikatan Siber</h2>
+                <p class="text-sm text-slate-400">Kuesioner adaptif otomatis berbasis parameter klinis psikologi siber. Pilih tingkat kesesuaian kondisi riil Anda dengan menekan bobot opsi di bawah ini:</p>
+            </div>
+
+            <!-- KUESIONER INSTRUMEN MANDIRI -->
+            <div class="max-w-3xl mx-auto bg-darkBg p-6 md:p-8 rounded-2xl border border-darkBorder space-y-8">
+                
+                <!-- Item 1 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-sm md:text-base text-white flex gap-2">
+                        <span class="text-brandPurple">01.</span> Apakah Anda merasa dipenuhi pikiran tentang game (selalu mengantisipasi sesi bermain selanjutnya) meski sedang beraktivitas lain?
+                    </p>
+                    <div class="grid grid-cols-3 gap-3">
+                        <label class="flex items-center justify-center bg-darkCard border border-darkBorder hover:bg-slate-800 p-3 rounded-xl cursor-pointer text-xs font-bold transition select-none"><input type="radio" name="x1" value="2" class="mr-2 accent-brandPurple"> Sering</label>
+                        <label class="flex items-center justify-center bg-darkCard border border-darkBorder hover:bg-slate-800 p-3 rounded-xl cursor-pointer text-xs font-bold transition select-none"><input type="radio" name="x1" value="1" class="mr-2 accent-brandPurple"> Kadang</label>
+                        <label class="flex items-center justify-center bg-darkCard border border-darkBorder hover:bg-slate-800 p-3 rounded-xl cursor-pointer text-xs font-bold transition select-none"><input type="radio" name="x1" value="0" class="mr-2 accent-brandPurple" checked> Tidak</label>
+                    </div>
+                </div>
+                <hr class="border-darkBorder">
+
+                <!-- Item 2 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-sm md:text-base text-white flex gap-2">
+                        <span class="text-brandPurple">02.</span> Apakah Anda merasa kesal, gelisah, frustrasi, atau sedih ketika mencoba mengurangi atau menghentikan aktivitas bermain game online?
+                    </p>
+                    <div class="grid grid-cols-3 gap-3">
+                        <label class="flex items-center justify-center bg-darkCard border border-darkBorder hover:bg-slate-800 p-3 rounded-xl cursor-pointer text-xs font-bold transition select-none"><input type="radio" name="x2" value="2" class="mr-2 accent-brandPurple"> Sering</label>
+                        <label class="flex items-center justify-center bg-darkCard border border-darkBorder hover:bg-slate-800 p-3 rounded-xl cursor-pointer text-xs font-bold transition select-none"><input type="radio" name="x2" value="1" class="mr-2 accent-brandPurple"> Kadang</label>
+                        <label class="flex items-center justify-center bg-darkCard border border-darkBorder hover:bg-slate-800 p-3 rounded-xl cursor-pointer text-xs font-bold transition select-none"><input type="radio" name="x2" value="0" class="mr-2 accent-brandPurple" checked> Tidak</label>
+                    </div>
+                </div>
+                <hr class="border-darkBorder">
+
+                <!-- Item 3 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-sm md:text-base text-white flex gap-2">
+                        <span class="text-brandPurple">03.</span> Apakah Anda menyembunyikan atau berbohong kepada keluarga, rekan kelompok, atau dosen mengenai durasi waktu bermain game Anda yang sebenarnya?
+                    </p>
+                    <div class="grid grid-cols-3 gap-3">
+                        <label class="flex items-center justify-center bg-darkCard border border-darkBorder hover:bg-slate-800 p-3 rounded-xl cursor-pointer text-xs font-bold transition select-none"><input type="radio" name="x3" value="2" class="mr-2 accent-brandPurple"> Sering</label>
+                        <label class="flex items-center justify-center bg-darkCard border border-darkBorder hover:bg-slate-800 p-3 rounded-xl cursor-pointer text-xs font-bold transition select-none"><input type="radio" name="x3" value="1" class="mr-2 accent-brandPurple"> Kadang</label>
+                        <label class="flex items-center justify-center bg-darkCard border border-darkBorder hover:bg-slate-800 p-3 rounded-xl cursor-pointer text-xs font-bold transition select-none"><input type="radio" name="x3" value="0" class="mr-2 accent-brandPurple" checked> Tidak</label>
+                    </div>
+                </div>
+                <hr class="border-darkBorder">
+
+                <!-- Item 4 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-sm md:text-base text-white flex gap-2">
+                        <span class="text-brandPurple">04.</span> Apakah Anda terancam kehilangan relasi sosial penting, kegagalan tugas kelompok, atau penurunan IPK akademik akibat waktu bermain game?
+                    </p>
+                    <div class="grid grid-cols-3 gap-3">
+                        <label class="flex items-center justify-center bg-darkCard border border-darkBorder hover:bg-slate-800 p-3 rounded-xl cursor-pointer text-xs font-bold transition select-none"><input type="radio" name="x4" value="2" class="mr-2 accent-brandPurple"> Sering</label>
+                        <label class="flex items-center justify-center bg-darkCard border border-darkBorder hover:bg-slate-800 p-3 rounded-xl cursor-pointer text-xs font-bold transition select-none"><input type="radio" name="x4" value="1" class="mr-2 accent-brandPurple"> Kadang</label>
+                        <label class="flex items-center justify-center bg-darkCard border border-darkBorder hover:bg-slate-800 p-3 rounded-xl cursor-pointer text-xs font-bold transition select-none"><input type="radio" name="x4" value="0" class="mr-2 accent-brandPurple" checked> Tidak</label>
+                    </div>
+                </div>
+
+                <button onclick="hitungInterpretasiKlinis()" class="w-full bg-gradient-to-r from-brandPurple to-brandPink hover:from-purple-500 hover:to-pink-500 text-white font-extrabold py-4 rounded-xl shadow-xl shadow-brandPurple/20 transition-all transform active:scale-95 text-xs tracking-widest uppercase">
+                    <i class="fa-solid fa-chart-pie mr-1"></i> Jalankan Komputasi Interpretasi Otomatis
+                </button>
+            </div>
+
+            <!-- CONTAINER BLOK OUTPUT DIAGNOSIS HASIL (DENGAN GRAFIK CHART.JS) -->
+            <div id="outputKlinis" class="hidden max-w-3xl mx-auto mt-10 p-6 md:p-8 bg-darkCard border-2 border-brandPurple rounded-2xl shadow-neon-purple fade-in space-y-6">
+                <div class="flex items-center justify-between border-b border-darkBorder pb-4">
+                    <h3 class="text-xl font-black text-white flex items-center gap-2">
+                        <i class="fa-solid fa-square-poll-vertical text-brandAmber"></i> Hasil Interpretasi Diagnostik
+                    </h3>
+                    <span id="angkaSkor" class="bg-brandPurple/20 text-brandPurple border border-brandPurple/30 px-3 py-1 rounded-lg text-xs font-bold">Skor Anda: 0 / 8</span>
+                </div>
+
+                <div class="grid md:grid-cols-5 gap-6 items-center">
+                    <div class="md:col-span-3 text-sm text-slate-300 leading-relaxed space-y-3" id="narasiDiagnostik">
+                        <!-- Disuntik via JS -->
+                    </div>
+                    <!-- Chart Canvas Visualisasi -->
+                    <div class="md:col-span-2 bg-darkBg p-4 rounded-xl border border-darkBorder max-h-[220px] flex items-center justify-center">
+                        <canvas id="canvasChartKlinis" width="180" height="180"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FITUR 3: INTERACTIVE GAME-SMART HABITS TRACKER -->
+        <section id="habits" class="bg-darkCard rounded-3xl border border-darkBorder p-8 md:p-12 shadow-2xl space-y-8">
+            <div>
+                <span class="bg-brandTeal/10 text-brandTeal border border-brandTeal/20 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">Gamified Habit Management</span>
+                <h2 class="text-3xl font-black text-white tracking-wide mt-3">Tips & Tracker "Game-Smart Habits"</h2>
+                <p class="text-sm text-slate-400 mt-1">Gunakan manajer pembiasaan ini setiap hari untuk melatih ketahanan regulasi diri Anda. Centang pencapaian Anda hari ini:</p>
+            </div>
+
+            <!-- Progress Bar Interaktif -->
+            <div class="bg-darkBg border border-darkBorder p-4 rounded-2xl space-y-2">
+                <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-400">
+                    <span>Tingkat Kepatuhan Komitmen Sehat</span>
+                    <span id="progress-text-val" class="text-brandTeal">0% Selesai</span>
+                </div>
+                <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden">
+                    <div id="progress-bar-fill" class="bg-gradient-to-r from-brandTeal to-emerald-400 h-full w-0 transition-all duration-500"></div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Habit Card 1 -->
+                <label class="bg-darkBg p-6 rounded-2xl border border-darkBorder hover:border-brandTeal/40 cursor-pointer transition flex items-start gap-4 select-none">
+                    <input type="checkbox" class="habit-check accent-brandTeal w-5 h-5 rounded mt-1 shrink-0" onchange="updateHabitTracker()">
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-white text-base">Aturan Jam Emas (60-90M)</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Berkomitmen mematikan gawai/game setelah bermain maksimal 90 menit dengan alarm fisik terpisah.</p>
+                    </div>
+                </label>
+
+                <!-- Habit Card 2 -->
+                <label class="bg-darkBg p-6 rounded-2xl border border-darkBorder hover:border-brandTeal/40 cursor-pointer transition flex items-start gap-4 select-none">
+                    <input type="checkbox" class="habit-check accent-brandTeal w-5 h-5 rounded mt-1 shrink-0" onchange="updateHabitTracker()">
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-white text-base">Integritas Akademik Utama</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Menyelesaikan 100% tugas mandiri atau kerja kelompok kuliah UBM sebelum membuka aplikasi game.</p>
+                    </div>
+                </label>
+
+                <!-- Habit Card 3 -->
+                <label class="bg-darkBg p-6 rounded-2xl border border-darkBorder hover:border-brandTeal/40 cursor-pointer transition flex items-start gap-4 select-none">
+                    <input type="checkbox" class="habit-check accent-brandTeal w-5 h-5 rounded mt-1 shrink-0" onchange="updateHabitTracker()">
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-white text-base">Fisik & Sosial Detoxing</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Melakukan aktivitas fisik di dunia nyata minimal 30 menit (olahraga/sosialisasi tatap muka nyata).</p>
+                    </div>
+                </label>
+            </div>
+        </section>
+
+        <!-- FITUR 4: DIGITAL WELLNESS BLOG HUB -->
+        <section id="blog" class="space-y-8">
+            <div class="flex items-center justify-between border-b border-darkBorder pb-4">
+                <div>
+                    <h2 class="text-3xl font-black text-white tracking-wide">Digital Wellness Blog</h2>
+                    <p class="text-xs text-brandAmber uppercase font-bold tracking-widest mt-1">Edukasi Ringan Seputar Manajemen Perilaku Siber</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Artikel 1 -->
+                <article class="bg-darkCard rounded-2xl border border-darkBorder overflow-hidden flex flex-col justify-between shadow-xl group hover:border-brandAmber/30 transition-all">
+                    <div class="p-6 space-y-3">
+                        <span class="text-[10px] font-extrabold text-brandAmber uppercase tracking-wider block">Neurology & Cyber</span>
+                        <h3 class="text-base font-bold text-white leading-snug group-hover:text-brandAmber transition-colors cursor-pointer">
+                            Sirkuit Dopamin: Alasan Psikologis Mengapa Desain Game Terasa Sangat Adiktif
+                        </h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Game modern mengeksploitasi sistem penghargaan otak menggunakan *variable ratio schedule* mirip mesin judi gacha. Hal ini menstimulasi dopamin berulang yang merusak kontrol regulasi diri.
+                        </p>
+                    </div>
+                    <div class="px-6 py-4 bg-darkBg text-[10px] text-slate-500 font-bold border-t border-darkBorder flex justify-between">
+                        <span>Tim Cyberpsychology</span>
+                        <span>3 Menit Baca</span>
+                    </div>
+                </article>
+
+                <!-- Artikel 2 -->
+                <article class="bg-darkCard rounded-2xl border border-darkBorder overflow-hidden flex flex-col justify-between shadow-xl group hover:border-brandAmber/30 transition-all">
+                    <div class="p-6 space-y-3">
+                        <span class="text-[10px] font-extrabold text-brandPurple uppercase tracking-wider block">Teori Flow State</span>
+                        <h3 class="text-base font-bold text-white leading-snug group-hover:text-brandPurple transition-colors cursor-pointer">
+                            Mengenal Distorsi Waktu: Mengapa 5 Menit di Dunia Game Terasa Seperti 1 Jam Riil?
+                        </h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Kondisi *Online Flow State* menempatkan kognisi dalam konsentrasi pekat virtual. Dampaknya, kesadaran temporal terputus, memicu begadang kompulsif yang merusak ritme sirkadian tubuh.
+                        </p>
+                    </div>
+                    <div class="px-6 py-4 bg-darkBg text-[10px] text-slate-500 font-bold border-t border-darkBorder flex justify-between">
+                        <span>Tim Cyberpsychology</span>
+                        <span>4 Menit Baca</span>
+                    </div>
+                </article>
+
+                <!-- Artikel 3 -->
+                <article class="bg-darkCard rounded-2xl border border-darkBorder overflow-hidden flex flex-col justify-between shadow-xl group hover:border-brandAmber/30 transition-all">
+                    <div class="p-6 space-y-3">
+                        <span class="text-[10px] font-extrabold text-brandTeal uppercase tracking-wider block">Wellness Method</span>
+                        <h3 class="text-base font-bold text-white leading-snug group-hover:text-brandTeal transition-colors cursor-pointer">
+                            Langkah Praktis Digital Detoxing untuk Mengembalikan Produktivitas Mahasiswa
+                        </h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Bukan mengisolasi diri dari teknologi digital, melainkan menata ulang prioritas operasional hidup menggunakan metode pembatasan rigid untuk mengembalikan fokus indeks prestasi kuliah.
+                        </p>
+                    </div>
+                    <div class="px-6 py-4 bg-darkBg text-[10px] text-slate-500 font-bold border-t border-darkBorder flex justify-between">
+                        <span>Tim Cyberpsychology</span>
+                        <span>4 Menit Baca</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- FITUR 5: CAMPAIGN MEDIA CENTER & LIVE QR GENERATOR VIEW -->
+        <section id="media" class="bg-darkCard rounded-3xl border border-darkBorder p-8 md:p-12 shadow-2xl grid md:grid-cols-5 gap-8 items-center">
+            
+            <div class="md:col-span-3 space-y-4">
+                <span class="bg-brandPurple/10 text-brandPurple border border-brandPurple/20 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">Media Pendukung Kampanye</span>
+                <h2 class="text-3xl font-black text-white tracking-wide">Ekosistem Media Kampanye</h2>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Kami memproduksi aset infografis edukasi interaktif dan video pendek berdurasi 1-3 menit untuk memperluas dampak kesadaran *digital well-being* di masyarakat luas.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-3">
+                    <!-- LINK INSTAGRAM POSTER ORIGINAL KAMPANYE SESUAI PERMINTAAN USER -->
+                    <a href="https://www.instagram.com/p/C76yZ3_S7fX/" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-pink-600 to-orange-500 hover:opacity-95 text-white font-bold text-xs px-5 py-3 rounded-xl inline-flex items-center uppercase tracking-wider transition transform hover:-translate-y-0.5">
+                        <i class="fa-brands fa-instagram mr-2 text-base"></i> Lihat Poster Kampanye Instagram
+                    </a>
+                    
+                    <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="bg-slate-900 border border-darkBorder text-slate-200 font-bold text-xs px-5 py-3 rounded-xl inline-flex items-center uppercase tracking-wider transition hover:bg-slate-800">
+                        <i class="fa-brands fa-tiktok mr-2 text-base text-brandTeal"></i> Edukasi & Rekomendasi Waktu Main TikTok
+                    </a>
+                </div>
+            </div>
+
+            <!-- KOMPONEN LIVE TAMPILAN POSTER / QR CODE UNTUK POSTER DIGITAL -->
+            <div class="md:col-span-2 bg-darkBg p-6 rounded-2xl border border-darkBorder text-center space-y-4">
+                <div class="bg-white p-4 rounded-xl inline-block shadow-inner mx-auto">
+                    <!-- SVG Representasi QR Code Akses Website Kampanye Digital Vercel -->
+                    <svg class="w-32 h-32 text-darkBg" viewBox="0 0 100 100" fill="currentColor">
+                        <path d="M0,0 h30 v30 h-30 z M10,10 h10 v10 h-10 z M70,0 h30 v30 h-30 z M80,10 h10 v10 h-10 z M0,70 h30 v30 h-30 z M10,80 h10 v10 h-10 z M40,40 h20 v20 h-20 z M40,10 h10 v10 h-10 z M50,20 h10 v10 h-10 z M80,40 h10 v10 h-10 z M70,50 h10 v10 h-10 z M40,80 h10 v10 h-10 z M50,70 h10 v10 h-10 z M80,80 h20 v20 h-20 z" />
+                        <circle cx="50" cy="50" r="4" fill="#4F46E5" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xs font-bold text-white block uppercase tracking-wider">QR Code Akses Website</span>
+                    <span class="text-[10px] text-slate-500 block mt-0.5">Komponen pemindai tautan ini wajib terpasang di lembar poster cetak/digital luar.</span>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER: STRUKTUR STRUKTURAL KELOMPOK, CONTACT PERSON & INSTITUSI -->
+    <footer id="kelompok" class="bg-slate-950 text-slate-400 text-xs md:text-sm py-16 px-4 border-t border-darkBorder">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-5 gap-12 mb-10">
+            
+            <div class="md:col-span-2 space-y-4">
+                <div class="flex items-center space-x-3 text-white font-black text-lg tracking-wider">
+                    <i class="fa-solid fa-building-columns text-brandAmber"></i>
+                    <span>UNIVERSITAS BUNDA MULIA</span>
+                </div>
+                <p class="text-slate-500 text-xs leading-relaxed max-w-sm">
+                    Sistem informasi berbasis web interaktif ini dikembangkan secara akuntabel guna menempuhi pemenuhan tugas besar terapan portofolio luaran **Ujian Akhir Semester (UAS) kelompok pada mata kuliah Cyberpsychology (PSL04)**.
+                </p>
+            </div>
+            
+            <div class="md:col-span-3 space-y-4">
+                <h3 class="text-white font-extrabold uppercase tracking-widest text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-address-book text-brandPurple"></i> Identitas Anggota Pengembang & Contact Person:
+                </h3>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <!-- Mahasiswa 1 -->
+                    <div class="bg-darkCard p-4 rounded-xl border border-darkBorder flex flex-col justify-between space-y-2">
+                        <div>
+                            <span class="block font-bold text-white text-sm">Putra Dharma Prajna Adhitthana Bun</span>
+                            <span class="block text-[11px] text-slate-500 mt-0.5">NIM: 32230161 | Kelas: 6MTI4</span>
+                        </div>
+                        <a href="mailto:s32230161@student.ubm.ac.id" class="inline-flex items-center text-xs text-brandAmber font-bold hover:underline pt-2 border-t border-darkBg">
+                            <i class="fa-solid fa-envelope-open mr-2"></i> s32230161@student.ubm.ac.id
+                        </a>
+                    </div>
+
+                    <!-- Mahasiswa 2 -->
+                    <div class="bg-darkCard p-4 rounded-xl border border-darkBorder flex flex-col justify-between space-y-2">
+                        <div>
+                            <span class="block font-bold text-white text-sm">Vincent Leonardi</span>
+                            <span class="block text-[11px] text-slate-500 mt-0.5">NIM: 32230148 | Kelas: 6MTI4</span>
+                        </div>
+                        <a href="mailto:s32230148@student.ubm.ac.id" class="inline-flex items-center text-xs text-brandAmber font-bold hover:underline pt-2 border-t border-darkBg">
+                            <i class="fa-solid fa-envelope-open mr-2"></i> s32230148@student.ubm.ac.id
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="max-w-7xl mx-auto text-center text-slate-600 text-xs border-t border-darkBorder/60 pt-8">
+            &copy; 2026 Universitas Bunda Mulia. Proyek Kampanye Digital Terbuka. Dikembangkan Secara Kolaboratif Bersama oleh Putra Dharma & Vincent Leonardi. Hak Cipta Dilindungi Undang-Undang.
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE ENGINE JAVASCRIPT SYSTEM -->
+    <script>
+        // Logika Pengendali Tab Edukasi Singkat
+        function switchEduTab(tabName) {
+            document.querySelectorAll('#edukasi .tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(`edu-${tabName}`).classList.add('active');
+            
+            // Perubahan Gaya Tombol Aktif
+            if(tabName === 'definisi') {
+                document.getElementById('btn-tab-definisi').className = 'px-4 py-2 rounded-lg text-white bg-brandPurple transition-all';
+                document.getElementById('btn-tab-fase').className = 'px-4 py-2 rounded-lg text-slate-400 hover:text-white transition-all';
+            } else {
+                document.getElementById('btn-tab-definisi').className = 'px-4 py-2 rounded-lg text-slate-400 hover:text-white transition-all';
+                document.getElementById('btn-tab-fase').className = 'px-4 py-2 rounded-lg text-white bg-brandPurple transition-all';
+            }
+        }
+
+        // Logika Pengendali Interaktif Progress Habit Tracker
+        function updateHabitTracker() {
+            const totalHabits = document.querySelectorAll('.habit-check').length;
+            const checkedHabits = document.querySelectorAll('.habit-check:checked').length;
+            const percentage = Math.round((checkedHabits / totalHabits) * 100);
+            
+            document.getElementById('progress-bar-fill').style.width = `${percentage}%`;
+            document.getElementById('progress-text-val').innerText = `${percentage}% Selesai`;
+        }
+
+        // Logika Komputasi Interpretasi Otomatis & Visualisasi Data Donat
+        let globalChartInstance = null;
+
+        function hitungInterpretasiKlinis() {
+            const v1 = parseInt(document.querySelector('input[name="x1"]:checked').value);
+            const v2 = parseInt(document.querySelector('input[name="x2"]:checked').value);
+            const v3 = parseInt(document.querySelector('input[name="x3"]:checked').value);
+            const v4 = parseInt(document.querySelector('input[name="x4"]:checked').value);
+
+            const totalSkor = v1 + v2 + v3 + v4;
+            const skorMax = 8;
+            const sisaAman = skorMax - totalSkor;
+
+            const boxOutput = document.getElementById('outputKlinis');
+            boxOutput.classList.remove('hidden');
+
+            document.getElementById('angkaSkor').innerText = `Skor Anda: ${totalSkor} / ${skorMax}`;
+
+            let interpretasiTeks = "";
+            let warnaTemaGrafik = "#0D9488"; // Teal default
+
+            if (totalSkor <= 2) {
+                interpretasiTeks = `<strong>Aman / Kontrol Sehat.</strong><br><br>Sistem regulasi kognitif digital Anda tergolong stabil dan sehat. Anda mampu membatasi permainan agar tetap berfungsi sebagai sarana hiburan tanpa mengintervensi atau mendisrupsi kewajiban perkuliahan riil Anda di Universitas Bunda Mulia.`;
+                warnaTemaGrafik = "#0D9488";
+            } else if (totalSkor >= 3 && totalSkor <= 5) {
+                interpretasiTeks = `<strong>Peringatan Ringan-Sedang (Risiko Keterikatan).</strong><br><br>Anda mulai menunjukkan kecenderungan terlarut dalam <em>Online Flow State</em> secara berlebihan. Batasan waktu dunia nyata Anda sesekali memudar. Disarankan untuk konsisten mencentang manajemen target di menu <em>Habits Tracker</em> portal ini sekarang.`;
+                warnaTemaGrafik = "#F59E0B";
+            } else {
+                interpretasiTeks = `<strong>Indikasi Adiksi Kompulsif Akut (Sangat Kritis).</strong><br><br>Anda mengalami kegagalan regulasi diri tingkat tinggi berdasarkan parameter kognitif era siber. Hal ini berpotensi merusak masa depan akademik dan mengisolasi interaksi sosial nyata Anda. Sangat direkomendasikan untuk mematikan komputer/perangkat digital Anda sejenak dan melakukan pemulihan emosional.`;
+                warnaTemaGrafik = "#EF4444";
+            }
+
+            document.getElementById('narasiDiagnostik').innerHTML = interpretasiTeks;
+
+            // RENDER ULANG CHART.JS AGAR ANTI-ERROR / BERTUMPUK
+            if (globalChartInstance) {
+                globalChartInstance.destroy();
+            }
+
+            const ctx = document.getElementById('canvasChartKlinis').getContext('2d');
+            globalChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Skor Keterikatan', 'Batas Kendali Aman'],
+                    datasets: [{
+                        data: [totalSkor, sisaAman],
+                        backgroundColor: [warnaTemaGrafik, '#1F2937'],
+                        borderWidth: 0,
+                        hoverOffset: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'bottom',
+                            labels: { color: '#94A3B8', font: { size: 9, weight: 'bold' } }
+                        }
+                    }
+                }
+            });
+
+            // Auto-scroll ke bawah agar layar bergeser ke arah chart hasil kalkulasi kuis
+            boxOutput.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function ulangKuis() {
+            document.getElementById('outputKlinis').classList.add('hidden');
+            document.querySelectorAll('input[value="0"]').forEach(el => el.checked = true);
+            if(globalChartInstance) {
+                globalChartInstance.destroy();
+                globalChartInstance = null;
+            }
+        }
+    </script>
+</body>
+</html>
